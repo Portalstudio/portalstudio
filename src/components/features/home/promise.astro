@@ -5,6 +5,7 @@ import SectionDescription from "@/components/ui/section-description.astro";
 import { FadeContent } from "@/components/ui/fade-content";
 import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
 import ToolsStory from "@/components/features/home/tools-story";
+import ClientSituation from "@/components/features/home/client-situation";
 ---
 
 <Section id="outils">
@@ -29,20 +30,7 @@ import ToolsStory from "@/components/features/home/tools-story";
 
   <!-- La valeur : l'outil s'adapte à l'établissement, dans les deux cas d'entrée. -->
   <div class="mx-auto mt-20 max-w-5xl border-y border-foreground/10 py-14 sm:mt-28 sm:py-20">
-    <div class="grid gap-10 md:grid-cols-2 md:gap-0 md:divide-x md:divide-foreground/10">
-      <FadeContent client:visible delay={100}>
-        <div class="text-center md:px-10">
-          <p class="text-foreground/45 text-lg sm:text-xl">Vous avez déjà un outil ?</p>
-          <p class="text-foreground mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">On vous sort du cercle.</p>
-        </div>
-      </FadeContent>
-      <FadeContent client:visible delay={250}>
-        <div class="text-center md:px-10">
-          <p class="text-foreground/45 text-lg sm:text-xl">Il vous en manque un ?</p>
-          <p class="text-foreground mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">On le façonne pour vous, hors du cercle.</p>
-        </div>
-      </FadeContent>
-    </div>
+    <ClientSituation client:visible />
   </div>
 
 
