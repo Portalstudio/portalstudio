@@ -13,15 +13,15 @@ export default function AccordionSection({companyData}: {companyData: any}) {
         </AccordionTrigger>
         <AccordionContent className="text-muted-foreground leading-relaxed">
           <p className="mb-2">
-            Nous collectons les informations que vous nous fournissez
-            volontairement, notamment via notre formulaire de contact ou de
-            demande de devis :
+            Nous collectons uniquement les informations que vous nous
+            transmettez vous-même quand vous nous contactez (WhatsApp,
+            téléphone ou e-mail) :
           </p>
           <ul className="list-disc pl-5 space-y-1">
-            <li>Identité (Nom, Prénom)</li>
-            <li>Coordonnées (Email, Téléphone)</li>
-            <li>Informations professionnelles (Nom de l'entreprise, Budget)</li>
-            <li>Détails de votre projet (Message)</li>
+            <li>Identité (nom, prénom)</li>
+            <li>Coordonnées (numéro de téléphone, adresse e-mail)</li>
+            <li>Informations sur votre établissement</li>
+            <li>Le contenu de vos messages</li>
           </ul>
         </AccordionContent>
       </AccordionItem>
@@ -87,12 +87,26 @@ export default function AccordionSection({companyData}: {companyData: any}) {
 
       <AccordionItem value="item-5">
         <AccordionTrigger className="text-lg font-medium">
-          5. Cookies
+          5. Cookies et mesure d'audience
         </AccordionTrigger>
         <AccordionContent className="text-muted-foreground leading-relaxed">
+          <p className="mb-2">
+            Ce site ne dépose aucun cookie de suivi. Pour savoir combien de
+            personnes le visitent et d'où elles arrivent (par exemple depuis le
+            lien d'une carte de visite), il utilise Umami, un outil de mesure
+            d'audience sans cookie.
+          </p>
+          <p className="mb-2">
+            Umami enregistre des informations sur la visite : page consultée,
+            site ou lien d'origine, type d'appareil et de navigateur, pays. Il
+            ne conserve pas l'adresse IP dans ses statistiques. Ces données
+            servent uniquement à mesurer l'audience du site ; elles ne sont ni
+            revendues, ni croisées avec d'autres données.
+          </p>
           <p>
-            Ce site peut utiliser des cookies techniques nécessaires à son bon
-            fonctionnement. Aucune donnée n'est revendue à des tiers.
+            Umami (Umami Software, Inc.) traite ces données pour notre compte, en
+            sous-traitant au sens du RGPD. Elles sont stockées dans la région
+            Union européenne de son service.
           </p>
         </AccordionContent>
       </AccordionItem>

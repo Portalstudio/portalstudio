@@ -19,6 +19,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;500&display=swap" rel="stylesheet">
+    <!-- Mesure d'audience Umami (sans cookie). data-domains : seules les visites sur
+         portalstudio.fr sont comptées, pas les tests en local. -->
+    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="f93394bd-428b-4a09-8aed-d66a7946216a" data-domains="portalstudio.fr"></script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
