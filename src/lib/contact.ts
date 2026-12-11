@@ -6,6 +6,6 @@ export const EMAIL = "contact@portalstudio.fr";
 export const EMAIL_CTA = "frederic@portalstudio.fr";
 
 const WHATSAPP_MESSAGE =
-  "Bonjour Frédéric, je souhaiterais un passage sur place pour mon établissement.";
+  "Bonjour Frédéric, j'ai vu votre site. Je gère l'établissement ...";
 
 export const WHATSAPP_URL = `https://wa.me/594694955817?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
