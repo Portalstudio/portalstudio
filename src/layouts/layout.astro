@@ -21,12 +21,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;500&display=swap" rel="stylesheet">
     <!-- Mesure d'audience Umami (sans cookie). data-domains : seules les visites sur
          portalstudio.fr sont comptées, pas les tests en local. -->
-    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="f93394bd-428b-4a09-8aed-d66a7946216a" data-domains="portalstudio.fr"></script>
+    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="f93394bd-428b-4a09-8aed-d66a7946216a" data-domains="portalstudio.fr,www.portalstudio.fr"></script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content="Portalstudio crée des outils numériques sur mesure pour les restaurants et bars de Guyane : réservation par place, menu QR, outils du quotidien. Basé à Cayenne, sur place.">
-    <title>Portalstudio – Outils numériques sur mesure pour les restaurants en Guyane</title>
+    <meta name="description" content="Outils numériques sur mesure pour restaurants, cafés et bars en Guyane, adaptés à votre établissement et simples pour vos clients. Basé à Cayenne.">
+    <!-- Aperçu du lien quand il est partagé (WhatsApp, réseaux). -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Portalstudio">
+    <meta property="og:title" content="Portalstudio – Outils sur mesure pour restaurants en Guyane">
+    <meta property="og:description" content="Outils numériques sur mesure pour restaurants, cafés et bars en Guyane, adaptés à votre établissement et simples pour vos clients. Basé à Cayenne.">
+    <meta property="og:url" content={canonicalURL}>
+    <title>Portalstudio – Outils sur mesure pour restaurants en Guyane</title>
   </head>
   <body>
     <Navbar />

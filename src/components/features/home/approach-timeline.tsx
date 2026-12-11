@@ -98,7 +98,7 @@ export default function Timeline() {
                 className={`absolute top-0 left-0 grid size-10 place-items-center rounded-full border text-sm font-semibold tabular-nums transition-all duration-500 ${
                   on
                     ? "border-foreground bg-foreground text-background shadow-[0_0_0_8px_rgba(255,255,255,0.06),0_0_24px_rgba(255,255,255,0.35)]"
-                    : "border-foreground/20 bg-background text-foreground/40"
+                    : "border-foreground/20 bg-background text-foreground/60"
                 }`}
               >
                 {String(index + 1).padStart(2, "0")}
@@ -109,7 +109,7 @@ export default function Timeline() {
                   on ? "translate-y-0 opacity-100 blur-0" : "translate-y-4 opacity-25 blur-[2px]"
                 }`}
               >
-                <p className="pt-2.5 text-xs font-semibold uppercase tracking-widest text-foreground/45">{eyebrow}</p>
+                <p className="pt-2.5 text-xs font-semibold uppercase tracking-widest text-foreground/60">{eyebrow}</p>
                 <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-balance sm:text-3xl">{title}</h3>
                 <p className="mt-3 max-w-lg text-pretty text-base text-muted-foreground">{description}</p>
               </div>

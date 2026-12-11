@@ -32,14 +32,14 @@ function BadExperience({ c }: { c: number }) {
         {/* 1. Bricolé : la carte papier scannée en PDF, minuscule, qu'il faut zoomer. */}
         <div className={`absolute inset-0 transition-opacity duration-500 ${c === 0 ? "opacity-100" : "opacity-0"}`}>
           <Screen>
-            <p className="font-mono text-[9px] text-foreground/40">carte_2023.pdf</p>
+            <p className="font-mono text-[9px] text-foreground/60">carte_2023.pdf</p>
             <div className="mt-2 flex-1 rotate-[-2deg] rounded-sm border border-foreground/20 bg-foreground/[0.06] p-2">
               <div className="mx-auto mb-2 h-1.5 w-12 rounded bg-foreground/30" />
               {Array.from({ length: 16 }, (_, i) => (
                 <div key={i} className="mb-1 h-[3px] rounded bg-foreground/25" style={{ width: `${55 + ((i * 29) % 40)}%` }} />
               ))}
             </div>
-            <p className="mt-2 text-center text-[9px] text-foreground/45">Pincez pour zoomer</p>
+            <p className="mt-2 text-center text-[9px] text-foreground/60">Pincez pour zoomer</p>
           </Screen>
         </div>
         {/* 2. Mal pensé : pour un verre au bar, il faut d'abord taper sa carte bancaire. */}
@@ -49,8 +49,8 @@ function BadExperience({ c }: { c: number }) {
               <p className="text-[11px] font-semibold text-foreground">1 × Bière</p>
               <p className="text-[11px] text-foreground/70">5,00 €</p>
             </div>
-            <p className="mt-1 text-[9px] text-foreground/45">Paiement obligatoire pour envoyer la commande</p>
-            <div className="mt-4 space-y-1.5 font-mono text-[9px] text-foreground/40">
+            <p className="mt-1 text-[9px] text-foreground/60">Paiement obligatoire pour envoyer la commande</p>
+            <div className="mt-4 space-y-1.5 font-mono text-[9px] text-foreground/60">
               <div className="rounded border border-foreground/20 px-2 py-1.5">Numéro de carte</div>
               <div className="flex gap-1.5">
                 <div className="flex-1 rounded border border-foreground/20 px-2 py-1.5">MM / AA</div>
@@ -59,7 +59,7 @@ function BadExperience({ c }: { c: number }) {
               <div className="rounded border border-foreground/20 px-2 py-1.5">Nom sur la carte</div>
             </div>
             <div className="mt-auto rounded bg-foreground py-1.5 text-center text-[10px] font-medium text-background">Payer 5,00 €</div>
-            <p className="mt-2 text-center font-mono text-[9px] text-foreground/40">23:12</p>
+            <p className="mt-2 text-center font-mono text-[9px] text-foreground/60">23:12</p>
           </Screen>
         </div>
         {/* 3. Qui plante : la page charge sans fin. */}
@@ -90,7 +90,7 @@ const buildScenes = (c: number, w: number): { text: ReactNode; visual: ReactNode
     text: (
       <>
         Pour le client, l'outil n'est pas agréable.
-        <span className="mt-3 block text-sm font-medium tracking-normal text-foreground/40 sm:text-base">
+        <span className="mt-3 block text-sm font-medium tracking-normal text-foreground/60 sm:text-base">
           {causeWords.map((word, i) => (
             <span key={word}>
               {i === w ? (
@@ -126,7 +126,7 @@ const buildScenes = (c: number, w: number): { text: ReactNode; visual: ReactNode
     text: "Un client tente quand même sa chance.",
     visual: (
       <Screen>
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-foreground/40">La carte</p>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-foreground/60">La carte</p>
         <div className="mt-3 space-y-2.5">
           {[0, 1].map((i) => (
             <div key={i} className="flex items-center gap-2">
@@ -160,7 +160,7 @@ const buildScenes = (c: number, w: number): { text: ReactNode; visual: ReactNode
   {
     text: "Résultat : vos clients perdent confiance dans le numérique.",
     visual: (
-      <div className="flex flex-col items-center gap-3 text-foreground/40">
+      <div className="flex flex-col items-center gap-3 text-foreground/60">
         <span className="text-6xl leading-none">↺</span>
         <span className="text-xs font-semibold uppercase tracking-widest">Et le cercle recommence</span>
       </div>
@@ -252,7 +252,7 @@ export default function TrustLoop() {
                 <button
                   type="button"
                   onClick={() => go(0)}
-                  aria-label="Recommencer depuis le début"
+                  aria-label="Et le cercle recommence : revenir au début"
                   className="transition-transform duration-300 hover:scale-105 active:scale-95"
                 >
                   {s.visual}
@@ -279,15 +279,17 @@ export default function TrustLoop() {
         >
           ←
         </button>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center">
           {scenes.map((_, i) => (
             <button
               key={i}
               type="button"
               onClick={() => go(i)}
               aria-label={`Aller à l'étape ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-6 bg-foreground" : "w-1.5 bg-foreground/25"}`}
-            />
+              className="grid h-6 min-w-6 place-items-center"
+            >
+              <span className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-6 bg-foreground" : "w-1.5 bg-foreground/25"}`} />
+            </button>
           ))}
         </div>
         <button
@@ -299,7 +301,7 @@ export default function TrustLoop() {
           {last ? "↺" : "→"}
         </button>
       </div>
-      <p className={`mt-3 text-center text-xs text-foreground/40 transition-opacity duration-500 ${active === 0 ? "opacity-100" : "opacity-0"}`}>
+      <p className={`mt-3 text-center text-xs text-foreground/60 transition-opacity duration-500 ${active === 0 ? "opacity-100" : "opacity-0"}`}>
         Faites glisser pour suivre le client
       </p>
     </div>

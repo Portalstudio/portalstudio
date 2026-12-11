@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.portalstudio.fr/sitemap-index.xml
+Sitemap: https://portalstudio.fr/sitemap-index.xml

@@ -18,7 +18,7 @@ function MenuScreen() {
   ];
   return (
     <Phone>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/40">La carte</p>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/60">La carte</p>
       <div className="mt-3 space-y-3">
         {dishes.map(([name, price]) => (
           <div key={name} className="flex items-center gap-3">
@@ -55,7 +55,7 @@ function OrderScreen() {
         <p>2 × Bière</p>
         <p>1 × Accras de morue</p>
       </div>
-      <p className="mt-5 flex items-center justify-end gap-1 text-xs text-foreground/40">
+      <p className="mt-5 flex items-center justify-end gap-1 text-xs text-foreground/60">
         WhatsApp · 21:04 <span className="tracking-[-0.3em]">✓✓</span>
       </p>
     </div>
