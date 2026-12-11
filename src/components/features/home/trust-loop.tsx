@@ -168,17 +168,94 @@ const buildScenes = (c: number, w: number): { text: ReactNode; visual: ReactNode
   },
 ];
 
-/*
- * Carrousel à glisser (scroll-snap natif) au lieu d'une scène épinglée : le
- * défilement de la page n'est plus détourné (« scrolljacking », mal toléré
- * selon Nielsen Norman Group), c'est le visiteur qui avance au doigt ou avec
- * les flèches. La jauge suit l'image affichée.
- */
 const SCENE_COUNT = 5;
 
+/*
+ * Les étapes du cercle, empilées les unes sous les autres : la page défile
+ * normalement (pas de scène épinglée ni de carrousel), chaque étape apparaît
+ * en fondu quand on l'atteint, avec sa petite jauge de confiance qui baisse.
+ */
+function useReveal() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return { ref, shown };
+}
+
+// Hauteur d'une étape : l'écran moins la barre du haut (4 rem) et la jauge
+// épinglée (~4,5 rem), pour qu'une étape occupe l'écran sans laisser voir la suivante.
+const STEP_H = "min-h-[calc(100svh-8.5rem)] scroll-mt-[8.5rem]";
+
+function Step({ text, visual, isLast, onRestart, onNext, stepRef }: {
+  text: ReactNode;
+  visual: ReactNode;
+  isLast: boolean;
+  onRestart: () => void;
+  onNext: () => void;
+  stepRef: (el: HTMLDivElement | null) => void;
+}) {
+  const { ref, shown } = useReveal();
+  return (
+    <div
+      ref={(el) => {
+        ref.current = el;
+        stepRef(el);
+      }}
+      className={`${STEP_H} flex flex-col items-center justify-center py-6 text-center transition-all duration-700 ease-out ${
+        shown ? "translate-y-0 opacity-100 blur-0" : "translate-y-8 opacity-0 blur-sm"
+      }`}
+    >
+      <div className="grid h-[20rem] w-full place-items-center sm:h-[23rem]">
+        {isLast ? (
+          <button
+            type="button"
+            onClick={onRestart}
+            aria-label="Et le cercle recommence : revenir au début"
+            className="transition-transform duration-300 hover:scale-105 active:scale-95"
+          >
+            {visual}
+          </button>
+        ) : (
+          visual
+        )}
+      </div>
+      <p className="mt-6 max-w-md text-2xl font-semibold leading-snug tracking-tight text-balance text-foreground sm:text-3xl">
+        {text}
+      </p>
+      {!isLast && (
+        <button
+          type="button"
+          onClick={onNext}
+          aria-label="Étape suivante"
+          className="mt-8 grid size-10 place-items-center rounded-full text-2xl leading-none text-foreground/50 transition-colors hover:text-foreground"
+        >
+          <span className="animate-bounce motion-reduce:animate-none">↓</span>
+        </button>
+      )}
+    </div>
+  );
+}
+
 export default function TrustLoop() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
+  const topRef = useRef<HTMLDivElement>(null);
   // Cause montrée dans la première image (bricolé, mal pensé, qui plante), en boucle.
   const [cause, setCause] = useState(0);
   useEffect(() => {
@@ -194,116 +271,62 @@ export default function TrustLoop() {
   }, [cause]);
   const scenes = buildScenes(cause, word);
 
+  // Étape atteinte (son haut a passé 60 % de l'écran) : pilote la jauge épinglée.
+  const stepEls = useRef<(HTMLDivElement | null)[]>([]);
+  const [reached, setReached] = useState(0);
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
     let frame = 0;
     const update = () => {
       frame = 0;
-      setActive(Math.min(SCENE_COUNT - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth))));
+      const line = window.innerHeight * 0.6;
+      setReached(stepEls.current.filter((el) => el && el.getBoundingClientRect().top < line).length);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    track.addEventListener("scroll", onScroll, { passive: true });
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      track.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
   }, []);
-
-  const go = (i: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const target = Math.min(SCENE_COUNT - 1, Math.max(0, i));
-    track.scrollTo({ left: target * track.clientWidth, behavior: "smooth" });
-  };
-
-  const trust = Math.round(100 * (1 - Math.min(active + 1, scenes.length - 1) / (scenes.length - 1)));
-  const last = active === scenes.length - 1;
+  // 100 % avant la 1re étape, 0 % à la 4e (la 5e est le résultat).
+  const trust = Math.round(100 * (1 - Math.min(reached, SCENE_COUNT - 1) / (SCENE_COUNT - 1)));
 
   return (
-    <div className="mx-auto max-w-3xl">
-      {/* Jauge de confiance. */}
-      <div className="mx-auto w-full max-w-sm px-2">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-foreground/50">Confiance de vos clients</p>
-        <div className="h-1 overflow-hidden rounded-full bg-foreground/10">
-          <div
-            className="h-full rounded-full bg-foreground shadow-[0_0_10px_rgba(255,255,255,0.6)] transition-[width] duration-700 ease-out"
-            style={{ width: `${Math.max(trust, 2)}%` }}
-          />
+    <div ref={topRef} className="mx-auto max-w-3xl scroll-mt-24">
+      {/* Jauge collée sous la barre du haut, le temps de la section seulement
+          (position sticky : la page défile normalement). */}
+      <div className="sticky top-16 z-10 -mx-5 mb-10 bg-background/85 px-5 py-4 backdrop-blur sm:mx-0 sm:px-0">
+        <div className="mx-auto w-full max-w-sm">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-foreground/60">Confiance de vos clients</p>
+          <div className="h-1 overflow-hidden rounded-full bg-foreground/10">
+            <div
+              className="h-full rounded-full bg-foreground shadow-[0_0_10px_rgba(255,255,255,0.6)] transition-[width] duration-700 ease-out"
+              style={{ width: `${Math.max(trust, 2)}%` }}
+            />
+          </div>
         </div>
       </div>
-
-      {/* Les images, une par écran, qu'on fait glisser. */}
-      <div
-        ref={trackRef}
-        className="mt-8 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        aria-roledescription="carrousel"
-      >
+      <div>
         {scenes.map((s, i) => (
-          <figure
-            key={i}
-            className="flex w-full shrink-0 snap-center flex-col items-center px-4"
-            aria-label={`Étape ${i + 1} sur ${scenes.length}`}
-          >
-            <div className="grid h-[20rem] w-full place-items-center sm:h-[23rem]">
-              {i === scenes.length - 1 ? (
-                <button
-                  type="button"
-                  onClick={() => go(0)}
-                  aria-label="Et le cercle recommence : revenir au début"
-                  className="transition-transform duration-300 hover:scale-105 active:scale-95"
-                >
-                  {s.visual}
-                </button>
-              ) : (
-                s.visual
-              )}
-            </div>
-            <figcaption className="mt-6 min-h-[4.5rem] max-w-md text-center text-2xl font-semibold leading-snug tracking-tight text-balance text-foreground sm:text-3xl">
-              {s.text}
-            </figcaption>
-          </figure>
+          <div key={i}>
+            <Step
+              text={s.text}
+              visual={s.visual}
+              stepRef={(el) => {
+                stepEls.current[i] = el;
+              }}
+              isLast={i === SCENE_COUNT - 1}
+              onRestart={() => topRef.current?.scrollIntoView({ behavior: "smooth" })}
+              onNext={() => stepEls.current[i + 1]?.scrollIntoView({ behavior: "smooth", block: "start" })}
+            />
+          </div>
         ))}
       </div>
-
-      {/* Navigation : flèches, points cliquables, indication pour le mobile. */}
-      <div className="mt-6 flex items-center justify-center gap-4">
-        <button
-          type="button"
-          onClick={() => go(active - 1)}
-          disabled={active === 0}
-          aria-label="Étape précédente"
-          className="grid size-9 place-items-center rounded-full border border-foreground/20 text-foreground transition-opacity disabled:opacity-20"
-        >
-          ←
-        </button>
-        <div className="flex items-center">
-          {scenes.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => go(i)}
-              aria-label={`Aller à l'étape ${i + 1}`}
-              className="grid h-6 min-w-6 place-items-center"
-            >
-              <span className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-6 bg-foreground" : "w-1.5 bg-foreground/25"}`} />
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={() => go(last ? 0 : active + 1)}
-          aria-label={last ? "Recommencer" : "Étape suivante"}
-          className="grid size-9 place-items-center rounded-full border border-foreground/20 text-foreground"
-        >
-          {last ? "↺" : "→"}
-        </button>
-      </div>
-      <p className={`mt-3 text-center text-xs text-foreground/60 transition-opacity duration-500 ${active === 0 ? "opacity-100" : "opacity-0"}`}>
-        Faites glisser pour suivre le client
-      </p>
     </div>
   );
 }
