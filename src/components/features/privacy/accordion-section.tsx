@@ -98,7 +98,8 @@ export default function AccordionSection({companyData}: {companyData: any}) {
           </p>
           <p className="mb-2">
             Umami enregistre des informations sur la visite : page consultée,
-            site ou lien d'origine, type d'appareil et de navigateur, pays. Il
+            site ou lien d'origine, type d'appareil et de navigateur, pays,
+            ainsi que les clics sur certains boutons de la page. Il
             ne conserve pas l'adresse IP dans ses statistiques. Ces données
             servent uniquement à mesurer l'audience du site ; elles ne sont ni
             revendues, ni croisées avec d'autres données.

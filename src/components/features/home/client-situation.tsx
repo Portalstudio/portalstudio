@@ -1,10 +1,13 @@
 import { useState, type ReactNode } from "react";
 import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
 
-const situations: { label: string; answer: ReactNode }[] = [
+// event : nom de l'événement Umami envoyé au clic. Seul « pas encore » est
+// compté : « déjà un outil » est sélectionné par défaut, ses clics ne diraient rien.
+const situations: { label: string; answer: ReactNode; event?: string }[] = [
   { label: "J'ai déjà un outil", answer: "On vous sort de ce cercle." },
   {
     label: "Je n'en ai pas encore",
+    event: "situation-pas-encore",
     answer: (
       <>
         N'entrez pas dans ce cercle.{" "}
@@ -33,6 +36,7 @@ export default function ClientSituation() {
             key={s.label}
             type="button"
             aria-pressed={active === i}
+            data-umami-event={s.event}
             onClick={() => setActive(i)}
             className={`min-h-11 rounded-full px-4 text-sm transition-colors sm:px-5 sm:text-base ${
               active === i
